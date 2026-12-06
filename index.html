@@ -3,209 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CozyDrop Stream Studio — No-Code VTuber, Chzzk & OBS Widgets</title>
-<meta name="description" content="Zero-code OBS Browser Source overlays, WeFlab Chzzk chat CSS skins, StreamElements multistream widgets & matching Stream Deck icons.">
+<title>코지드롭 방송 스튜디오 — 버튜버·치지직 노코드 OBS 위젯</title>
+<meta name="description" content="코딩 0줄로 바로 쓰는 치지직 위플랩 채팅 CSS, OBS 브라우저 위젯, 리모컨 독, 스트림덱 아이콘 32종 세트">
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:#0B0E17; color:#F8FAFC; font-family:'Pretendard','Malgun Gothic','Segoe UI',sans-serif; line-height:1.55; }
+  body { background:#0B0E17; color:#F8FAFC; font-family:'Pretendard','Malgun Gothic',sans-serif; line-height:1.55; }
   .hero { text-align:center; padding:64px 20px 44px; background:radial-gradient(circle at 50% 0%,#2B193D 0%,#0B0E17 70%); border-bottom:1px solid #1E293B; }
   .pill { display:inline-block; background:#FF5C8D; color:#fff; font-weight:800; font-size:13px; padding:5px 14px; border-radius:999px; margin-bottom:14px; }
   h1 { font-size:clamp(28px,4vw,46px); font-weight:900; margin-bottom:12px; }
   .hero p { color:#CBD5E1; max-width:680px; margin:0 auto 24px; font-size:17px; }
-  .hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .cta { padding:13px 24px; border-radius:12px; font-weight:800; text-decoration:none; color:#fff; background:linear-gradient(135deg,#FF5C8D,#FB7185); }
   .cta.sec { background:#1E293B; border:1px solid #334155; }
   .wrap { max-width:1200px; margin:0 auto; padding:42px 20px 80px; }
+  h2.sec-title { font-size:24px; margin:40px 0 20px; color:#38BDF8; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:26px; }
-  .card { background:#141929; border:1px solid #26304D; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; transition:transform .18s ease; }
-  .card:hover { transform:translateY(-4px); border-color:#FF85A9; }
+  .card { background:#141929; border:1px solid #26304D; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
   .card.mega { grid-column:1 / -1; border:2px solid #F43F5E; background:linear-gradient(145deg,#1F142B,#141929); }
   .card img { width:100%; height:auto; display:block; }
   .badge { background:#1E253C; color:#FF9EBB; font-size:12px; font-weight:800; padding:7px 14px; }
   .card.mega .badge { background:#F43F5E; color:#fff; }
-  .card-body { padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .card-body h3 { font-size:19px; color:#fff; }
-  .en-sub { font-size:13px; color:#94A3B8; flex:1; }
-  .price-row { display:flex; align-items:center; justify-content:space-between; margin-top:10px; gap:10px; flex-wrap:wrap; }
+  .body { padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .body h3 { font-size:19px; color:#fff; }
+  .body p { font-size:14px; color:#94A3B8; flex:1; }
+  .row { display:flex; align-items:center; justify-content:space-between; margin-top:10px; gap:10px; flex-wrap:wrap; }
   .price { font-size:22px; font-weight:900; color:#4ADE80; }
-  .price small { font-size:13px; color:#94A3B8; font-weight:600; }
   .btns { display:flex; gap:8px; }
   .btn-buy { background:#FF5C8D; color:#fff; text-decoration:none; font-weight:800; font-size:14px; padding:9px 16px; border-radius:10px; }
   .btn-alt { background:#26304D; color:#E2E8F0; text-decoration:none; font-weight:700; font-size:13px; padding:9px 12px; border-radius:10px; }
-  .freebie { margin-bottom:36px; background:#172036; border:1px dashed #38BDF8; border-radius:18px; padding:22px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
 </style>
 </head>
 <body>
   <header class="hero">
-    <span class="pill">🐾 ZERO-CODE OBS · CHZZK · TWITCH · YOUTUBE</span>
+    <span class="pill">코딩 0줄 · 치지직 · 숲 · 유튜브 · OBS 스튜디오</span>
     <h1>버튜버 · 치지직 노코드 방송 위젯 스튜디오</h1>
-    <p>코딩 0줄! 슬라이더로 색 고르고 30초 만에 OBS · 위플랩 · StreamElements에 바로 적용하세요. 전 상품 서버비 영구 $0 + 깔맞춤 스트림덱 아이콘 16종 기본 증정!</p>
-    <div class="hero-actions">
-      <a class="cta" href="./demo/index.html" target="_blank">🎨 실시간 노코드 커스터마이저 무료 체험</a>
-      <a class="cta sec" href="./assets/free_lite_chzzk_chat.css" download>🎁 무료 미끼 상품: 심플 투명 채팅 CSS 다운로드 ($0)</a>
+    <p>코딩을 전혀 몰라도 브라우저 슬라이더로 색상을 고르고 30초 만에 OBS와 위플랩에 바로 적용할 수 있습니다. 전 상품 서버비 영구 0원 + 스트림덱 아이콘 32종 기본 포함!</p>
+    <div class="actions">
+      <a class="cta" href="./customizer/index.html" target="_blank">실시간 색상 설정기 열기</a>
+      <a class="cta sec" href="./assets/free_chzzk_starter.css" download>무료 스타터: 심플 투명 채팅 CSS 받기 (0원)</a>
     </div>
   </header>
   <main class="wrap">
-    <div class="freebie">
-      <div>
-        <strong style="color:#38BDF8;font-size:17px;">🎁 무료 스타터 CSS 써보셨나요?</strong>
-        <p style="color:#CBD5E1;font-size:14px;margin-top:4px;">위플랩·치지직·OBS 모든 기능을 한 번에 끝내는 <strong>올인원 데뷔 9종 통합 메가 번들($24.99 · 개별 합산 대비 65% 할인)</strong>이 가장 인기 있습니다.</p>
-      </div>
-      <a class="cta" href="./demo/index.html">슬라이더 데모 열기 →</a>
-    </div>
+    <h2 class="sec-title">버튜버 · 스트리머 방송 위젯 카탈로그</h2>
     <div class="grid">
-      
         <article class="card mega">
-          <div class="badge">🔥 BEST VALUE 9-IN-1 BUNDLE</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/all_in_one_vtuber_debut_mega_v1_animated_preview.gif" alt="All-In-One VTuber & Streamer Debut 9-Pack Mega Bundle (OBS + SE + Chzzk)" loading="lazy"/>
-          <div class="card-body">
-            <h3>신입 버튜버·스트리머 올인원 데뷔 9종 통합 메가 번들</h3>
-            <p class="en-sub">All-In-One VTuber & Streamer Debut 9-Pack Mega Bundle (OBS + SE + Chzzk)</p>
-            <div class="price-row">
-              <span class="price">$24.99 <small>(₩27,900)</small></span>
+          <div class="badge">최고 가성비 9종 통합 번들 (68% 할인)</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/all_in_one_vtuber_debut_9pack_ko_preview.gif" alt="신입 버튜버·치지직 스트리머 올인원 데뷔 9종 통합 메가 번들" loading="lazy"/>
+          <div class="body">
+            <h3>신입 버튜버·치지직 스트리머 올인원 데뷔 9종 통합 메가 번들</h3>
+            <p>9종 방송 위젯 전체 + 색상 설정기 + 144px 스트림덱 아이콘 288종 통합본!</p>
+            <div class="row">
+              <span class="price">27,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://edgepower.gumroad.com/l/hhwzuj" target="_blank" rel="noopener">Instant Download →</a>
-                <a class="btn-alt" href="https://buy.polar.sh/polar_cl_bIjfFahiGggwWb1Mf0EblqmZgwAQx1ZSSFdSX2M4jea" target="_blank" rel="noopener">Card / Polar</a>
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #01 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/cozy_cat_pop_chat_boba_studio_v1_animated_preview.gif" alt="Cozy Cat-Ear POP Chat & Boba Tea Goal Studio (OBS + StreamElements + Chzzk)" loading="lazy"/>
-          <div class="card-body">
-            <h3>버튜버·치지직 고양이 팝 말풍선 채팅창 & 버블티 목표 스튜디오</h3>
-            <p class="en-sub">Cozy Cat-Ear POP Chat & Boba Tea Goal Studio (OBS + StreamElements + Chzzk)</p>
-            <div class="price-row">
-              <span class="price">$7.99 <small>(₩8,900)</small></span>
+          <div class="badge">무료 스타터 키트</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/free_starter_obs_chat_kit_ko_preview.gif" alt="무료 스타터 깔끔 반투명 채팅 CSS & 스트림덱 아이콘 16종 (0원)" loading="lazy"/>
+          <div class="body">
+            <h3>무료 스타터 깔끔 반투명 채팅 CSS & 스트림덱 아이콘 16종 (0원)</h3>
+            <p>치지직 위플랩 반투명 채팅 CSS + 색상 설정기 + 스트림덱 아이콘 16종 포함</p>
+            <div class="row">
+              <span class="price">무료 (0원)</span>
               <div class="btns">
-                <a class="btn-buy" href="https://edgepower.gumroad.com/l/darpeh" target="_blank" rel="noopener">Instant Download →</a>
-                <a class="btn-alt" href="https://buy.polar.sh/polar_cl_zw4SfE7V0PajFPxbfMjNnO9jKXKFFIIKhTX1u11Nemk" target="_blank" rel="noopener">Card / Polar</a>
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #02 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/sushi_conveyor_chat_ticker_v1_animated_preview.gif" alt="Sushi Conveyor Belt Live Chat & Tip Ticker HUD (OBS + StreamElements + Chzzk)" loading="lazy"/>
-          <div class="card-body">
-            <h3>회전초밥 컨베이어 벨트 실시간 채팅·공지 전광판 위젯</h3>
-            <p class="en-sub">Sushi Conveyor Belt Live Chat & Tip Ticker HUD (OBS + StreamElements + Chzzk)</p>
-            <div class="price-row">
-              <span class="price">$8.99 <small>(₩9,900)</small></span>
+          <div class="badge">패키지 #01 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/cozy_cat_pop_chat_boba_goal_ko_preview.gif" alt="고양이 귀 팝 말풍선 채팅창 & 버블티 목표 게이지 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>고양이 귀 팝 말풍선 채팅창 & 버블티 목표 게이지 스튜디오</h3>
+            <p>코딩 0줄! 위플랩 5색 테마 + 말풍선 !/? 리액션 + OBS 버블티 목표치 독 포함</p>
+            <div class="row">
+              <span class="price">8,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://edgepower.gumroad.com/l/qwaywh" target="_blank" rel="noopener">Instant Download →</a>
-                <a class="btn-alt" href="https://buy.polar.sh/polar_cl_lD5GzYYPNVCAMBgt7QgwDih4N3a2ugMC5i4tg2v1HPR" target="_blank" rel="noopener">Card / Polar</a>
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #03 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/jrpg_pixel_dialog_raid_boss_v1_animated_preview.gif" alt="Retro JRPG Pixel Dialog Chat & Stream Boss HP Raid Bar (OBS + SE + Chzzk)" loading="lazy"/>
-          <div class="card-body">
-            <h3>JRPG 레트로 도트 대화창 & 보스 체력바 후원 레이드 게이지</h3>
-            <p class="en-sub">Retro JRPG Pixel Dialog Chat & Stream Boss HP Raid Bar (OBS + SE + Chzzk)</p>
-            <div class="price-row">
-              <span class="price">$8.99 <small>(₩9,900)</small></span>
+          <div class="badge">패키지 #02 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/sushi_conveyor_live_chat_ticker_ko_preview.gif" alt="회전초밥 컨베이어 벨트 실시간 채팅·후원 전광판 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>회전초밥 컨베이어 벨트 실시간 채팅·후원 전광판 스튜디오</h3>
+            <p>시청자 채팅과 공지 문구가 귀여운 회전초밥 접시에 실려 화면 하단을 유영!</p>
+            <div class="row">
+              <span class="price">9,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://edgepower.gumroad.com/l/cpdvs" target="_blank" rel="noopener">Instant Download →</a>
-                <a class="btn-alt" href="https://buy.polar.sh/polar_cl_eXfupLoKHsxlm20ox2g5gJwLLebiWig0Tsocw2Lqr1j" target="_blank" rel="noopener">Card / Polar</a>
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #04 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/study_with_me_pomodoro_hud_v1_animated_preview.gif" alt="Study-With-Me Lofi Pomodoro Timer, Session Counter & Task List HUD (OBS Dock)" loading="lazy"/>
-          <div class="card-body">
-            <h3>스터디윗미 로파이 뽀모도로 타이머 & 실시간 할일 체크 HUD</h3>
-            <p class="en-sub">Study-With-Me Lofi Pomodoro Timer, Session Counter & Task List HUD (OBS Dock)</p>
-            <div class="price-row">
-              <span class="price">$7.99 <small>(₩8,900)</small></span>
+          <div class="badge">패키지 #03 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/retro_jrpg_pixel_chat_raid_boss_ko_preview.gif" alt="JRPG 레트로 도트 대화창 & 보스 체력바 후원 레이드 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>JRPG 레트로 도트 대화창 & 보스 체력바 후원 레이드 스튜디오</h3>
+            <p>고전 RPG 도트 대화창 + 구독·후원으로 보스 체력이 깎이는 레이드 게이지!</p>
+            <div class="row">
+              <span class="price">9,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://edgepower.gumroad.com/l/tjxgj" target="_blank" rel="noopener">Instant Download →</a>
-                <a class="btn-alt" href="https://buy.polar.sh/polar_cl_SVe07oniMWAqPJzKvRCeb2j0b2rNPPOAXMgIB3R4JnQ" target="_blank" rel="noopener">Card / Polar</a>
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #05 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/y2k_win98_chat_music_ticker_v1_animated_preview.gif" alt="Y2K Windows 98 & Cyber Messenger Chat + Now Playing Track HUD" loading="lazy"/>
-          <div class="card-body">
-            <h3>Y2K 윈도우98 레트로 메신저 채팅창 & 현재 재생곡 표시기</h3>
-            <p class="en-sub">Y2K Windows 98 & Cyber Messenger Chat + Now Playing Track HUD</p>
-            <div class="price-row">
-              <span class="price">$7.99 <small>(₩8,900)</small></span>
+          <div class="badge">패키지 #04 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/study_with_me_pomodoro_task_hud_ko_preview.gif" alt="스터디윗미 로파이 뽀모도로 타이머 & 할일 체크리스트 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>스터디윗미 로파이 뽀모도로 타이머 & 할일 체크리스트 스튜디오</h3>
+            <p>자동 반복 집중/휴식 타이머 + 완료 세션 카운터 + OBS 할일 리모컨 독!</p>
+            <div class="row">
+              <span class="price">8,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://edgepower.gumroad.com/l/pwysja" target="_blank" rel="noopener">Instant Download →</a>
-                <a class="btn-alt" href="https://buy.polar.sh/polar_cl_374PXUWx0bfFpcbrE8GHcnkBNWbgfilE6CNTl4gFofC" target="_blank" rel="noopener">Card / Polar</a>
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #06 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/nocode_mic_pngtuber_reactive_v1_animated_preview.gif" alt="No-Code Mic-Reactive PNGTuber Bounce & Talking Glow Avatar Widget (Zero App)" loading="lazy"/>
-          <div class="card-body">
-            <h3>마이크 음성 반응 노코드 PNGTuber 통통이 토킹 프레임 (무설치)</h3>
-            <p class="en-sub">No-Code Mic-Reactive PNGTuber Bounce & Talking Glow Avatar Widget (Zero App)</p>
-            <div class="price-row">
-              <span class="price">$9.99 <small>(₩10,900)</small></span>
+          <div class="badge">패키지 #05 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/y2k_win98_chat_now_playing_hud_ko_preview.gif" alt="Y2K 윈도우98 메신저 채팅창 & 현재 재생곡 전광판 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>Y2K 윈도우98 메신저 채팅창 & 현재 재생곡 전광판 스튜디오</h3>
+            <p>추억의 윈도우98 입체 메신저 채팅 스킨 + 실시간 노래 제목 전광판 위젯!</p>
+            <div class="row">
+              <span class="price">8,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://buy.polar.sh/polar_cl_QkylWVGDrxD0jSPhdoYCPZlEjaFNshgwq0C8K0KixFH" target="_blank" rel="noopener">Instant Download →</a>
-                
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #07 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/pastel_spin_wheel_d20_dock_v1_animated_preview.gif" alt="Viewer Mission Pastel Physics Spin Wheel & D20 Dice Roller + OBS Remote Dock" loading="lazy"/>
-          <div class="card-body">
-            <h3>시청자 참여 벌칙·미션 파스텔 물리 룰렛 & D20 주사위 OBS 독</h3>
-            <p class="en-sub">Viewer Mission Pastel Physics Spin Wheel & D20 Dice Roller + OBS Remote Dock</p>
-            <div class="price-row">
-              <span class="price">$8.99 <small>(₩9,900)</small></span>
+          <div class="badge">패키지 #06 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/nocode_mic_reactive_pngtuber_ko_preview.gif" alt="마이크 음성 반응 노코드 PNGTuber 통통이 토킹 프레임 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>마이크 음성 반응 노코드 PNGTuber 통통이 토킹 프레임 스튜디오</h3>
+            <p>별도 프로그램 없이 마이크 볼륨에 맞춰 캐릭터 그림이 자동 점프·입뻥끗!</p>
+            <div class="row">
+              <span class="price">10,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://buy.polar.sh/polar_cl_xfckpxzZgrRQ9dA69xXjDHu9RH6qYy6QUNo6L2Z4jDx" target="_blank" rel="noopener">Instant Download →</a>
-                
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #08 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/stream_tarot_topic_deck_v1_animated_preview.gif" alt="Just-Chatting Interactive Tarot Fortune & Talk Topic Flip-Card Deck (OBS)" loading="lazy"/>
-          <div class="card-body">
-            <h3>저스트채팅 오늘의 운세 타로 & 토크 주제 뒤집기 카드덱 위젯</h3>
-            <p class="en-sub">Just-Chatting Interactive Tarot Fortune & Talk Topic Flip-Card Deck (OBS)</p>
-            <div class="price-row">
-              <span class="price">$7.99 <small>(₩8,900)</small></span>
+          <div class="badge">패키지 #07 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/pastel_spin_wheel_d20_roller_ko_preview.gif" alt="시청자 참여 벌칙·미션 파스텔 물리 룰렛 & D20 주사위 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>시청자 참여 벌칙·미션 파스텔 물리 룰렛 & D20 주사위 스튜디오</h3>
+            <p>OBS 리모컨 독에서 클릭 한 번으로 돌아가는 룰렛 + 당첨 알림 + 주사위!</p>
+            <div class="row">
+              <span class="price">9,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://buy.polar.sh/polar_cl_Gc9E72Ckhxcy3wLlKmM5Uwbi0kFcKUvYIuc7K0WhJeB" target="_blank" rel="noopener">Instant Download →</a>
-                
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
         <article class="card ">
-          <div class="badge">PACK #09 · +16 STREAM DECK ICONS</div>
-          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/weekly_vtuber_schedule_maker_v1_animated_preview.gif" alt="1-Click Weekly VTuber Stream Schedule Card Generator Studio (1920x1080 PNG)" loading="lazy"/>
-          <div class="card-body">
-            <h3>버튜버·스트리머 주간 방송 시간표 1초 고해상도 PNG 생성 스튜디오</h3>
-            <p class="en-sub">1-Click Weekly VTuber Stream Schedule Card Generator Studio (1920x1080 PNG)</p>
-            <div class="price-row">
-              <span class="price">$8.99 <small>(₩9,900)</small></span>
+          <div class="badge">패키지 #08 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/just_chatting_tarot_topic_deck_ko_preview.gif" alt="저스트채팅 오늘의 운세 타로 & 토크 주제 뽑기 카드덱 스튜디오" loading="lazy"/>
+          <div class="body">
+            <h3>저스트채팅 오늘의 운세 타로 & 토크 주제 뽑기 카드덱 스튜디오</h3>
+            <p>소통 방송 오디오 공백 제로! 3D 뒤집기 타로·토크 질문 카드 40종 편집 가능!</p>
+            <div class="row">
+              <span class="price">8,900원</span>
               <div class="btns">
-                <a class="btn-buy" href="https://buy.polar.sh/polar_cl_wIR6iFTlXOoJlzyzBiSsig6frUYbHYVTvdhhB3hKmGh" target="_blank" rel="noopener">Instant Download →</a>
-                
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
               </div>
             </div>
           </div>
         </article>
-    </div>
+        <article class="card ">
+          <div class="badge">패키지 #09 · 스트림덱 아이콘 32종 포함</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/weekly_vtuber_schedule_maker_ko_preview.gif" alt="버튜버·스트리머 주간 방송 시간표 1초 고해상도 이미지 생성기" loading="lazy"/>
+          <div class="body">
+            <h3>버튜버·스트리머 주간 방송 시간표 1초 고해상도 이미지 생성기</h3>
+            <p>포토샵 없이 요일별 방송 제목과 색감을 골라 1920x1080 시간표 즉시 저장!</p>
+            <div class="row">
+              <span class="price">9,900원</span>
+              <div class="btns">
+                <a class="btn-buy" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">즉시 다운로드 →</a>
+              </div>
+            </div>
+          </div>
+        </article></div>
+    <h2 class="sec-title">1인 셀러·사업자 실전 6시트 엑셀 대장</h2>
+    <div class="grid">
+        <article class="card">
+          <div class="badge">실전 6시트 자동수식 엑셀 (.xlsx) + 계산기</div>
+          <img src="https://edgeandpower-alt.github.io/vtuber-stream-studio/assets/kr_smartstore_coupang_6sheet_v3_ko_cover_1280x720.png" alt="스마트스토어·쿠팡 마진·부가세·발주 실전 6시트 엑셀 대장" loading="lazy"/>
+          <div class="body">
+            <h3>스마트스토어·쿠팡 마진·부가세·발주 실전 6시트 엑셀 대장</h3>
+            <p>마켓 수수료 자동 계산 + 손익분기 ROAS + 12개월 손익 차트 + 부가세 적립표</p>
+            <div class="row">
+              <span class="price">9,900원</span>
+              <div class="btns">
+                <a class="btn-buy" href="https://polar.sh/smartcalc-pro-labs" target="_blank" rel="noopener">즉시 다운로드 →</a>
+                <a class="btn-alt" href="https://ctee.kr/place/smartcalcpro/store" target="_blank" rel="noopener">크티 상점 보기</a>
+              </div>
+            </div>
+          </div>
+        </article></div>
   </main>
 </body>
 </html>

@@ -1,0 +1,5 @@
+/* 치지직 · 위플랩 깔끔 반투명 채팅 CSS */
+html, body { background: transparent !important; overflow: hidden !important; }
+.chat_list .chat_box.chat { background: rgba(15, 23, 42, 0.84) !important; border: 2px solid #38BDF8 !important; border-radius: 14px !important; color: #F8FAFC !important; margin: 10px 0 !important; }
+.chat_list .chat_box .inner_box { padding: 12px 16px !important; font-size: 16px !important; }
+.chat_list .chat_box .nick { color: #FF85A9 !important; font-weight: 800 !important; margin-right: 6px !important; }

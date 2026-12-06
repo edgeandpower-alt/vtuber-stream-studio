@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>노코드 실시간 색상 설정기</title>
+<style>*{box-sizing:border-box;}body{margin:0;font-family:'Segoe UI',sans-serif;background:#0F111A;color:#F1F5F9;display:grid;grid-template-columns:360px 1fr;min-height:100vh;}
+.sb{background:#171A29;padding:24px;display:flex;flex-direction:column;gap:14px;border-right:1px solid #2A2F45;}
+h2{margin:0;color:#FF5C8D;font-size:20px;}label{font-size:13px;font-weight:700;display:block;margin-bottom:4px;}
+input[type="color"]{width:100%;height:38px;border:none;border-radius:8px;cursor:pointer;}input[type="range"]{width:100%;}
+button{padding:12px;border:none;border-radius:10px;background:#FF5C8D;color:#fff;font-weight:800;cursor:pointer;}
+.st{display:flex;align-items:center;justify-content:center;padding:32px;}.card{width:420px;padding:22px;background:#FFF5F8;color:#4A2C3A;border:3px solid #FF5C8D;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(0,0,0,0.3);}
+.nk{display:inline-block;background:#FF5C8D;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;margin-bottom:8px;}.ok{color:#4ADE80;font-size:13px;font-weight:700;}</style></head><body>
+<div class="sb"><h2>노코드 실시간 색상 설정기</h2>
+<div><label>말풍선 배경</label><input type="color" id="bg" value="#FFF5F8" oninput="up()"></div>
+<div><label>테두리 강조색</label><input type="color" id="bd" value="#FF5C8D" oninput="up()"></div>
+<div><label>본문 글자색</label><input type="color" id="tx" value="#4A2C3A" oninput="up()"></div>
+<div><label>모서리 둥글기</label><input type="range" id="rd" min="2" max="28" value="16" oninput="up()"></div>
+<button onclick="cp()">설정 CSS 클립보드 복사</button><div class="ok" id="ok"></div></div>
+<div class="st"><div class="card" id="cd"><div class="nk" id="nk">스트리머</div><div id="bdTxt">방송 채팅 스타일이 실시간으로 바뀝니다!</div></div></div>
+<script>function up(){const c=document.getElementById('cd'),n=document.getElementById('nk');c.style.background=bg.value;c.style.borderColor=bd.value;c.style.color=tx.value;c.style.borderRadius=rd.value+'px';n.style.background=bd.value;}
+function cp(){const s=`.se-card,.chat_box{background:${bg.value}!important;border:3px solid ${bd.value}!important;color:${tx.value}!important;border-radius:${rd.value}px!important;}`;navigator.clipboard.writeText(s);document.getElementById('ok').textContent='클립보드에 복사되었습니다!';}</script></body></html>
