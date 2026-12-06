@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No-Code Stream Chat & Overlay Customizer Studio v1.0</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Pretendard', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: #0F111A; color: #F1F5F9;
+    display: grid; grid-template-columns: 380px 1fr; min-height: 100vh;
+  }
+  .sidebar {
+    background: #171A29; border-right: 1px solid #2A2F45; padding: 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  h1 { font-size: 19px; margin: 0; color: #FF85A9; }
+  .sub { font-size: 12px; color: #94A3B8; margin-bottom: 6px; }
+  label { font-size: 12px; font-weight: 700; color: #CBD5E1; display: block; margin-bottom: 5px; }
+  select, input[type="text"], input[type="range"] {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #333A56;
+    background: #22263A; color: #fff;
+  }
+  .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .color-item { background: #22263A; padding: 8px 10px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; }
+  input[type="color"] { border: none; width: 32px; height: 28px; background: none; cursor: pointer; }
+  .btn {
+    padding: 12px 14px; border: none; border-radius: 10px; font-weight: 800; font-size: 13px;
+    cursor: pointer; background: linear-gradient(135deg, #FF5C8D, #FF85A9); color: #fff;
+    transition: transform 0.12s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn.alt { background: #2E344F; }
+  .stage {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 30% 20%, #232846 0%, #0F111A 70%);
+    padding: 32px; position: relative;
+  }
+  .preview-frame {
+    width: 430px; background: rgba(15, 17, 26, 0.65);
+    border: 1px dashed #475569; border-radius: 20px; padding: 26px 22px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .demo-bubble {
+    position: relative; padding: 18px 16px 13px 16px; border-radius: 18px;
+    border: 2.5px solid #FF9EBB; background: #FFF5F8; color: #4A2C3A;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .demo-nick {
+    position: absolute; top: -13px; left: 14px; padding: 3px 12px;
+    border-radius: 999px; background: #FF85A9; color: #fff; font-size: 13px; font-weight: 800;
+  }
+  .demo-charm {
+    position: absolute; top: -11px; right: -8px; width: 24px; height: 24px;
+    border-radius: 50%; background: #FF5C8D; color: #fff; font-weight: 900;
+    font-size: 13px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
+  }
+  .toast {
+    margin-top: 14px; font-size: 13px; color: #4ADE80; font-weight: 700; min-height: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h1>🐾 노코드 채팅창 스킨 스튜디오</h1>
+      <div class="sub">치지직(위플랩) · OBS · Twitch · YouTube 원클릭 생성기</div>
+    </div>
+    <div>
+      <label>1. 감성 프리셋 선택 (Theme Preset)</label>
+      <select id="presetSel" onchange="applyPreset()">
+        <option value="sakura_cat">🌸 벚꽃 고양이 파스텔 (Sakura Cat)</option>
+        <option value="cyber_neon">⚡ 미드나잇 사이버 네온 (Cyber Neon)</option>
+        <option value="matcha_lofi">🍵 말차 로파이 카페 (Matcha Lofi)</option>
+        <option value="y2k_pixel">💾 Y2K 레트로 윈도우 (Y2K Window)</option>
+      </select>
+    </div>
+    <div class="color-grid">
+      <div class="color-item"><span>말풍선 배경</span><input type="color" id="cBg" value="#FFF5F8" oninput="syncPreview()"></div>
+      <div class="color-item"><span>테두리 색</span><input type="color" id="cBorder" value="#FF9EBB" oninput="syncPreview()"></div>
+      <div class="color-item"><span>본문 글자</span><input type="color" id="cText" value="#4A2C3A" oninput="syncPreview()"></div>
+      <div class="color-item"><span>닉네임 배지</span><input type="color" id="cNick" value="#FF85A9" oninput="syncPreview()"></div>
+    </div>
+    <div>
+      <label>모서리 둥글기 (<span id="radLbl">18</span>px)</label>
+      <input type="range" id="radRng" min="4" max="28" value="18" oninput="syncPreview()">
+    </div>
+    <div>
+      <label>글자 크기 (<span id="fsLbl">16</span>px)</label>
+      <input type="range" id="fsRng" min="13" max="24" value="16" oninput="syncPreview()">
+    </div>
+    <button class="btn" onclick="copyWeflabCss()">📋 위플랩(치지직/숲/유튜브) CSS 원클릭 복사</button>
+    <button class="btn alt" onclick="downloadStreamElementsFields()">💾 StreamElements 설정(fields.json) 저장</button>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="stage">
+    <div class="preview-frame" id="previewFrame">
+      <div class="demo-bubble">
+        <div class="demo-nick">👑 루나_VTuber</div>
+        <div class="demo-charm">!</div>
+        오늘 방송 찾아와주셔서 너무 고마워요!! 🌸
+      </div>
+      <div class="demo-bubble">
+        <div class="demo-nick">⭐ 민트초코단</div>
+        <div class="demo-charm">?</div>
+        우와 말풍선 색깔 슬라이더로 바로 바뀌네요?!
+      </div>
+      <div class="demo-bubble">
+        <div class="demo-nick">💎 CozyMochi</div>
+        Works on Chzzk WeFlab, OBS &amp; StreamElements in 30 seconds!
+      </div>
+    </div>
+  </div>
+<script>
+const P = {
+  sakura_cat: { bg:'#FFF5F8', border:'#FF9EBB', text:'#4A2C3A', nick:'#FF85A9' },
+  cyber_neon: { bg:'#131629', border:'#00F0FF', text:'#EAFBFF', nick:'#7B2CBF' },
+  matcha_lofi:{ bg:'#F4F8F0', border:'#88B378', text:'#2D3B28', nick:'#6B9B5B' },
+  y2k_pixel:  { bg:'#ECE9D8', border:'#0055E5', text:'#111111', nick:'#0055E5' }
+};
+function applyPreset() {
+  const p = P[document.getElementById('presetSel').value];
+  if (!p) return;
+  document.getElementById('cBg').value = p.bg;
+  document.getElementById('cBorder').value = p.border;
+  document.getElementById('cText').value = p.text;
+  document.getElementById('cNick').value = p.nick;
+  syncPreview();
+}
+function syncPreview() {
+  const bg = document.getElementById('cBg').value;
+  const border = document.getElementById('cBorder').value;
+  const text = document.getElementById('cText').value;
+  const nick = document.getElementById('cNick').value;
+  const rad = document.getElementById('radRng').value;
+  const fs = document.getElementById('fsRng').value;
+  document.getElementById('radLbl').textContent = rad;
+  document.getElementById('fsLbl').textContent = fs;
+  document.querySelectorAll('.demo-bubble').forEach(el => {
+    el.style.background = bg;
+    el.style.borderColor = border;
+    el.style.color = text;
+    el.style.borderRadius = rad + 'px';
+    el.style.fontSize = fs + 'px';
+  });
+  document.querySelectorAll('.demo-nick').forEach(el => { el.style.background = nick; });
+  document.querySelectorAll('.demo-charm').forEach(el => { el.style.background = border; });
+}
+function copyWeflabCss() {
+  const bg = document.getElementById('cBg').value;
+  const border = document.getElementById('cBorder').value;
+  const text = document.getElementById('cText').value;
+  const nick = document.getElementById('cNick').value;
+  const rad = document.getElementById('radRng').value;
+  const fs = document.getElementById('fsRng').value;
+  const css = `html, body { background: transparent !important; overflow: hidden !important; }
+.chat_list .chat_box.chat { position: relative !important; margin: 18px 0 10px 0 !important; background: ${bg} !important; border: 2.5px solid ${border} !important; border-radius: ${rad}px !important; color: ${text} !important; box-shadow: 0 6px 16px rgba(0,0,0,0.15) !important; }
+.chat_list .chat_box .inner_box { padding: 16px 16px 12px 16px !important; font-size: ${fs}px !important; }
+.chat_list .chat_box .nick { position: absolute !important; top: -13px !important; left: 14px !important; background: ${nick} !important; color: #ffffff !important; font-weight: 700 !important; font-size: 13px !important; padding: 3px 12px !important; border-radius: 999px !important; }`;
+  navigator.clipboard.writeText(css);
+  document.getElementById('toast').textContent = '✓ 위플랩 커스텀 CSS가 클립보드에 복사되었습니다!';
+}
+function downloadStreamElementsFields() {
+  const payload = {
+    themePreset: 'custom',
+    bubbleBg: document.getElementById('cBg').value,
+    bubbleBorder: document.getElementById('cBorder').value,
+    textColor: document.getElementById('cText').value,
+    nickBg: document.getElementById('cNick').value,
+    fontSize: Number(document.getElementById('fsRng').value)
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'custom_data.json';
+  a.click();
+  document.getElementById('toast').textContent = '✓ StreamElements용 custom_data.json 저장 완료!';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* [무료 배포 스타터] 치지직 · 위플랩 깔끔 반투명 말풍선 CSS (풀버전 고양이귀/초밥벨트/버블티 목표팩은 스튜디오에서 확인하세요!) */
+html, body { background: transparent !important; overflow: hidden !important; }
+.chat_list .chat_box.chat { background: rgba(20, 24, 38, 0.82) !important; border: 1.5px solid rgba(255,255,255,0.28) !important; border-radius: 12px !important; color: #ffffff !important; margin: 8px 0 !important; }
+.chat_list .chat_box .inner_box { padding: 10px 14px !important; font-size: 15px !important; }
+.chat_list .chat_box .nick { color: #FF85A9 !important; font-weight: 700 !important; margin-right: 6px !important; }
